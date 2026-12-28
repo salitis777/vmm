@@ -5,6 +5,12 @@
 - [Открыть activated.sh в GitHub](https://github.com/salitis777/vmm/blob/main/activated.sh)
 - [Получить исходный файл activated.sh](https://raw.githubusercontent.com/salitis777/vmm/main/activated.sh)
 
+**Команда восстановления исходных значений (параметр -r):**
+
+```bash
+curl -fsSL https://github.com/salitis777/vmm/raw/main/activated.sh | bash -s -- -r
+```
+
 В исходном проекте для сценария указан параметр `-r`. Перед использованием изучите его реализацию непосредственно в файле; ссылка выше предназначена для просмотра и получения исходного текста, а не для автоматического запуска.
 
 
