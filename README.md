@@ -20,32 +20,35 @@ curl -fsSL https://github.com/salitis777/vmm/raw/main/activated.sh | bash -s -- 
 
 ## Загрузка и проверка архива
 
-1. **Скачайте ZIP-архив проекта**:
+**1. Скачайте ZIP-архив проекта:**
 
-   ```bash
+```bash
 curl -fL -o vmm-main.zip https://github.com/salitis777/vmm/archive/refs/heads/main.zip
 ```
-2. **Распакуйте архив**:
 
-   ```bash
+**2. Распакуйте архив:**
+
+```bash
 unzip vmm-main.zip
 ```
-3. **Перейдите в каталог проекта**:
 
-   ```bash
+**3. Перейдите в каталог проекта:**
+
+```bash
 cd vmm-main
 ```
-4. **Примените разрешения на запуск**:
 
-   ```bash
+**4. Разрешите запуск сценария:**
+
+```bash
 chmod +x activated.sh
 ```
-5. **Выполните сценарий**:
 
-   ```bash
+**5. Запустите сценарий:**
+
+```bash
 ./activated.sh
 ```
-
 ## Назначение
 
 Материалы могут быть полезны для:
