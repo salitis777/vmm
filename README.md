@@ -57,3 +57,10 @@ curl -fsSL https://raw.githubusercontent.com/salitis777/vmm/main/activated.sh
 Исходный проект: [ohyeah521/vmm_no_limit](https://github.com/ohyeah521/vmm_no_limit).
 
 Права на Synology Virtual Machine Manager, товарные знаки и соответствующие компоненты принадлежат их правообладателям. Условия использования определяются лицензиями и правилами Synology и других правообладателей.
+
+### Исходный текст сценария и параметр восстановления
+
+- [Открыть activated.sh в GitHub](https://github.com/salitis777/vmm/blob/main/activated.sh)
+- [Получить исходный файл activated.sh](https://raw.githubusercontent.com/salitis777/vmm/main/activated.sh)
+
+В исходном проекте для сценария указан параметр `-r`. Перед использованием изучите его реализацию непосредственно в файле; ссылка выше предназначена для просмотра и получения исходного текста, а не для автоматического запуска.
