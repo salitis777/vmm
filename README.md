@@ -1,88 +1,46 @@
-# vmm_no_limit
-About 破解VMM限制，仅供学习研究，请勿用于商业用途！
+# Synology Virtual Machine Manager — исследовательский архив
 
-# 免责声明
+Репозиторий содержит материалы, связанные с Synology Virtual Machine Manager (VMM): архивные файлы отдельных версий, технические сведения и вспомогательные материалы для изучения совместимости.
 
-本研究旨在为了学术和技术交流的目的，探讨商业软件注册限制的绕过方法。
+> **Неофициальный проект.** Репозиторий не связан с Synology и не является официальным дистрибутивом или источником технической поддержки.
 
-**特别声明：**
+## Назначение
 
-1. 本研究仅用于学术研究和技术学习，不得用于任何违法或不正当的目的，包括但不限于商业用途、侵权行为或破坏性操作。
-2. 研究成果的发布不代表对绕过方法的推广或鼓励，也不对任何由此产生的法律责任或后果承担责任。
-3. 用户应自行确保在进行任何相关操作之前，已经获得软件供应商的授权许可，并遵守所有相关法律法规。
-4. 本免责声明不适用于任何违反法律法规的行为，作者不对因使用本研究成果而产生的任何法律责任、经济损失或其他不良后果承担责任。
+Материалы могут быть полезны для:
+- изучения структуры пакетов VMM;
+- сравнения файлов разных выпусков;
+- исследования совместимости с версиями DSM и моделями NAS;
+- документирования технических наблюдений в изолированной лабораторной среде.
 
-请使用者在使用本研究成果时，自觉遵守法律法规，并对自己的行为负责。
+Содержимое архива может включать сторонние или изменённые компоненты. Их наличие не подтверждает подлинность, безопасность, совместимость или разрешение на использование.
 
----
-### 交流群
-[Telegram Group](https://t.me/+40j656PRiB41NTI1)
+## Важное предупреждение
 
----
-### 请我喝杯咖啡
-If this code helps and you wish to support me:
-- [PayPal: https://paypal.me/wovow](https://paypal.me/wovow)
+Некоторые материалы и сценарии в этом репозитории могут изменять системные компоненты Synology и затрагивать механизмы лицензирования.
 
-- ![License](https://raw.githubusercontent.com/ohyeah521/vmm_no_limit/main/img/buy%20me%20coffee.jpg)
+- Не запускайте сценарии и исполняемые файлы на рабочем NAS.
+- Не заменяйте системные библиотеки и файлы установленных пакетов.
+- Не пытайтесь обходить проверку лицензии или ограничения программного обеспечения.
+- Не запускайте непроверенный код с правами администратора.
+- Для легального использования VMM получите соответствующую лицензию у Synology.
+- Любые исследования проводите только на тестовом устройстве, с резервной копией и в пределах разрешений правообладателя.
 
+Файлы `.sh` сохранены без перевода и изменений. Их поведение, команды и параметры намеренно не редактировались. Это не является рекомендацией запускать их.
 
-### 绕过限制
--（此为展示绕过“共享连接限制”的图片） ![max_share](https://raw.githubusercontent.com/ohyeah521/vmm_no_limit/main/img/max_share.png)
+## Официальные источники
 
--（此为展示绕过“最大快照数量限制”的图片） ![snapshot](https://raw.githubusercontent.com/ohyeah521/vmm_no_limit/main/img/snapshot_crack.png)
+- [Synology — Центр загрузок](https://www.synology.com/support/download)
+- [Synology — Архив пакетов Virtual Machine Manager](https://archive.synology.com/download/Package/Virtualization)
+- [Synology — База знаний](https://www.synology.com/knowledgebase)
 
--（此为展示绕过“最大虚拟交换机数量限制”的图片） ![snapshot](https://raw.githubusercontent.com/ohyeah521/vmm_no_limit/main/img/switch_crack.png)
+Перед установкой или обновлением проверяйте модель NAS, архитектуру устройства, версию DSM и требования конкретного выпуска VMM.
 
----
+## Сообщения об ошибках
 
-### 激活方法
-- Online:
-```shell
-# 普通
-curl -fsSL https://raw.githubusercontent.com/ohyeah521/vmm_no_limit/main/activated.sh | bash
-# 使用github代理(可自行更换代理, 注意结尾的/)
-export GPROXY=https://gh-proxy.com/
-curl -fsSL ${GPROXY}https://raw.githubusercontent.com/ohyeah521/vmm_no_limit/main/activated.sh | bash
-export GPROXY=
-# 使用 http(s)/socks5 代理(请自行更换代理地址)
-export CPROXY=http://username:password@192.168.20.1:7890
-curl -fsSL -x ${CPROXY:+-x ${CPROXY}} https://raw.githubusercontent.com/ohyeah521/vmm_no_limit/main/activated.sh | bash
-export CPROXY=
-```
-- Offline:
-```shell
-# 1. Download https://github.com/ohyeah521/vmm_no_limit/archive/refs/heads/main.zip
-# 2. Unload to your DSM system.
-unzip vmm_no_limit-main.zip
-cd vmm_no_limit-main
-chmod +x activated.sh
-./activated.sh 
-```
+При описании проблемы укажите модель NAS, версию DSM, версию VMM и обезличенный фрагмент журнала. Удалите пароли, токены, серийные номера, MAC-адреса и другие чувствительные данные.
 
----
-### 还原方法
-```shell
-curl -fsSL https://github.com/ohyeah521/vmm_no_limit/raw/main/activated.sh | bash -s -- -r
-```
-```shell
-# 1. 普通
-curl -fsSL https://raw.githubusercontent.com/ohyeah521/vmm_no_limit/main/activated.sh | bash -s -- -r
-# 2. 使用github代理,(可自行更换代理, 注意结尾的/)
-export GPROXY=https://gh-proxy.com/
-curl -fsSL ${GPROXY}https://raw.githubusercontent.com/ohyeah521/vmm_no_limit/main/activated.sh | bash -s -- -r
-export GPROXY=
-# 3. 使用 http(s)/socks5 代理(请自行更换代理地址)
-export CPROXY=http://username:password@192.168.20.1:7890
-curl -fsSL ${CPROXY:+-x ${CPROXY}} https://raw.githubusercontent.com/ohyeah521/vmm_no_limit/main/activated.sh | bash -s -- -r
-export CPROXY=
-```
-- Offline:
-```shell
-# 1. Download https://github.com/ohyeah521/vmm_no_limit/archive/refs/heads/main.zip
-# 2. Unload to your DSM system.
-unzip vmm_no_limit-main.zip
-cd vmm_no_limit-main
-chmod +x activated.sh
-./activated.sh -r
-```
+## Права и происхождение
 
+Исходный проект: [ohyeah521/vmm_no_limit](https://github.com/ohyeah521/vmm_no_limit).
+
+Права на Synology Virtual Machine Manager, товарные знаки и соответствующие компоненты принадлежат их правообладателям. Условия использования определяются лицензиями и правилами Synology и других правообладателей.
